@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPIs e EPCs · SAFEWORK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07090f linear-gradient(180deg,#07090f 0,#101a3a 40%,#07090f 100%);color:#fff;font-family:system-ui,Arial,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:#07090f;display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+a{color:#ff7a00}header a{text-decoration:none;font-weight:800}.logo{color:#fff;font-size:20px}.logo b,h1 b{color:#ff7a00}
+main{max-width:760px;margin:auto;padding:26px 18px 50px}
+h1{font-size:clamp(34px,10vw,60px);text-transform:uppercase;line-height:1.05}
+.intro,.item p,footer{color:#c3cad8}
+.aviso{border:1px solid #ff7a00;border-radius:12px;padding:14px;margin:18px 0;font-size:15px}
+.abas{display:flex;gap:8px;margin:18px 0 12px}
+button{flex:1;font:700 16px system-ui,Arial;color:#fff;background:#0a1228;border:1px solid #33406a;border-radius:30px;padding:12px}
+button[aria-pressed="true"]{background:#ff7a00;border-color:#ff7a00;color:#07090f}
+input{width:100%;font:16px system-ui,Arial;color:#fff;background:#0a1228;border:1px solid #33406a;border-radius:12px;padding:12px;margin-bottom:16px}
+.item{display:flex;gap:14px;background:#0a1228;border:1px solid #202b4a;border-left:4px solid #ff7a00;border-radius:12px;padding:16px;margin-bottom:12px}
+.item>div:last-child{flex:1;min-width:0}
+.figura{flex:0 0 76px}.figura svg{width:76px;height:76px}
+h3{font-size:19px;line-height:1.25}h4{color:#ff7a00;font-size:13px;text-transform:uppercase;margin-top:10px}
+summary{color:#ff7a00;font-weight:700;padding:10px 0 2px;cursor:pointer}
+footer{font-size:14px;margin-top:26px}footer li{margin:6px 0 0 18px}
+[hidden]{display:none!important}
+@media(max-width:420px){.item{flex-direction:column}}
+/* degradês nas laterais, indo e voltando (ficam atrás do conteúdo) */
+.lado{position:fixed;top:-35vh;height:170vh;width:90px;z-index:0;pointer-events:none;will-change:transform}
+.lado i{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 0,rgba(255,122,0,.85) 22%,rgba(255,122,0,0) 40%,rgba(58,92,176,.95) 62%,rgba(255,122,0,.6) 80%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.lado.esq{left:0;animation:vaivem 7s ease-in-out infinite alternate}
+.lado.dir{right:0;animation:vaivem 7s ease-in-out infinite alternate-reverse}
+.lado.dir i{transform:scaleX(-1)}
+@keyframes vaivem{from{transform:translateY(-16vh)}to{transform:translateY(16vh)}}
+main{position:relative;z-index:1;padding-left:28px;padding-right:28px}
+/* cartões e mensagens sobem de baixo para cima */
+.anima .sobe{opacity:0;transform:translateY(60px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.anima .sobe.entrou{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.lado{animation:none!important}.anima .sobe{opacity:1;transform:none;transition:none}}
+/* degradês nas laterais, indo e voltando */
+.lado{position:fixed;top:-25vh;height:150vh;width:150px;max-width:30vw;pointer-events:none;z-index:0;will-change:transform}
+.lado.esq{left:0;background:radial-gradient(ellipse 100% 42% at 0 50%,rgba(255,122,0,.95),rgba(255,122,0,.35) 45%,rgba(255,122,0,0) 100%);animation:vaivem 6s ease-in-out infinite alternate}
+.lado.dir{right:0;background:radial-gradient(ellipse 100% 42% at 100% 50%,rgba(72,118,235,.95),rgba(72,118,235,.35) 45%,rgba(72,118,235,0) 100%);animation:vaivem 6s ease-in-out infinite alternate-reverse}
+@keyframes vaivem{from{transform:translateY(-22vh);opacity:.6}to{transform:translateY(22vh);opacity:1}}
+main{position:relative;z-index:1;padding-left:28px;padding-right:28px}
+@media(prefers-reduced-motion:reduce){.lado{animation:none}}
+</style>
+</head>
+<body>
+<div class="lado esq" aria-hidden="true"></div><div class="lado dir" aria-hidden="true"></div>
+<div class="lado esq" aria-hidden="true"><i></i></div><div class="lado dir" aria-hidden="true"><i></i></div>
+<header><a class="logo" href="index.html">SAFE<b>WORK</b></a><a href="index.html#recursos">← Voltar</a></header>
+<main>
+<h1>EPIs e <b>EPCs</b></h1>
+<p class="intro">Equipamentos de Proteção Individual e Coletiva.</p>
+<div class="aviso">A escolha depende dos <strong>riscos identificados e avaliados</strong> e das exigências aplicáveis. A prevenção segue uma ordem: primeiro eliminar o risco, depois proteção coletiva, medidas administrativas e, por fim, o EPI. Conteúdo educativo: não substitui um profissional nem o texto das normas.</div>
+<div class="abas"><button type="button" data-a="epi" aria-pressed="true">EPIs</button><button type="button" data-a="epc" aria-pressed="false">EPCs</button></div>
+<input id="busca" type="search" placeholder="Pesquisar (ex.: ruído, queda)" aria-label="Pesquisar equipamento">
+<p id="vazio" hidden>Nenhum item encontrado nesta aba.</p>
+<section id="epi">
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M18 64c0-22 12-35 25-38v20h14V26c13 3 25 16 25 38z"/><path d="M10 66h80"/></svg></div><div><h3>Capacete de segurança</h3><h4>Finalidade</h4><p>Proteger a cabeça contra impactos e, conforme o modelo, outros agentes.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Obras, manutenção, movimentação de cargas e locais com risco de queda de objetos.</p><h4>Limitações</h4><p>Não resiste a qualquer impacto. A proteção contra eletricidade depende da classe do modelo.</p><h4>Cuidados</h4><p>Inspecione casco e suspensão, ajuste à cabeça, não perfure nem pinte e siga o manual para substituição.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="38" width="34" height="26" rx="11" fill="#ff7a00"/><rect x="56" y="38" width="34" height="26" rx="11" fill="#ff7a00"/><path d="M44 46q6-5 12 0M10 46L4 38M90 46l6-8"/></svg></div><div><h3>Óculos de proteção</h3><h4>Finalidade</h4><p>Proteger os olhos, por exemplo contra partículas projetadas, conforme o modelo.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Corte, lixamento, esmerilhamento e algumas atividades de laboratório.</p><h4>Limitações</h4><p>Óculos comuns de grau não são EPI. Respingos químicos, poeiras ou radiação podem exigir outro tipo de proteção.</p><h4>Cuidados</h4><p>Limpe como indica o fabricante, guarde protegido e troque lentes ou óculos danificados.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 56V44a26 26 0 0152 0v12"/><rect x="14" y="50" width="20" height="32" rx="9" fill="#ff7a00"/><rect x="66" y="50" width="20" height="32" rx="9" fill="#ff7a00"/></svg></div><div><h3>Protetor auditivo</h3><h4>Finalidade</h4><p>Reduzir a exposição dos ouvidos ao ruído.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Locais com máquinas e equipamentos ruidosos, quando a avaliação indicar.</p><h4>Limitações</h4><p>Não elimina o ruído. Uso mal ajustado ou por parte do tempo reduz muito a proteção.</p><h4>Cuidados</h4><p>Coloque com as mãos limpas, higienize os modelos reutilizáveis e troque peças desgastadas.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M32 90V68L18 52c-4-6 3-12 8-7l8 8V22c0-8 10-8 10 0v24V14c0-8 10-8 10 0v32-28c0-8 10-8 10 0v30-18c0-8 10-8 10 0v36c0 12-4 16-8 20v8z"/></svg></div><div><h3>Luvas de proteção</h3><h4>Finalidade</h4><p>Proteger as mãos contra riscos específicos: mecânicos, químicos, térmicos, biológicos ou elétricos.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Manuseio de materiais cortantes, produtos químicos, peças quentes ou serviços elétricos.</p><h4>Limitações</h4><p>Nenhuma luva serve para tudo. Perto de partes rotativas, luvas podem ser puxadas e causar acidente.</p><h4>Cuidados</h4><p>Verifique furos e desgaste, escolha o tamanho certo e observe a compatibilidade com o produto manuseado.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M28 40q22-18 44 0l-4 30q-18 18-36 0z"/><path d="M28 42L10 32M72 42l18-10M31 66L14 76M69 66l17 10"/><circle cx="50" cy="60" r="9"/></svg></div><div><h3>Respirador</h3><h4>Finalidade</h4><p>Reduzir a inalação de contaminantes, conforme o tipo de respirador e filtro.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Exposição a poeiras, névoas, fumos, gases ou vapores identificados na avaliação.</p><h4>Limitações</h4><p>Respirador com filtro não fornece oxigênio. O filtro precisa ser adequado ao contaminante.</p><h4>Cuidados</h4><p>Requer seleção, ajuste, treinamento e manutenção, dentro de um Programa de Proteção Respiratória (Fundacentro).</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M24 20h24v32q4 10 24 14 18 3 18 14H18V58z"/><path d="M16 86h76M32 32h14M32 42h14"/></svg></div><div><h3>Calçado de segurança</h3><h4>Finalidade</h4><p>Proteger os pés contra riscos como impactos, perfurações, escorregões ou agentes específicos.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Indústria, obras, armazéns e áreas molhadas, conforme o modelo.</p><h4>Limitações</h4><p>Biqueira, palmilha, solado e proteção elétrica variam. Um modelo não atende a todos os riscos.</p><h4>Cuidados</h4><p>Mantenha limpo e seco, verifique o solado e substitua quando danificado.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="18" r="9"/><path stroke="#ff7a00" stroke-width="8" d="M34 32l16 22 16-22M34 32v34M66 32v34M30 66h40M34 66l8 24M66 66l-8 24"/><path d="M50 54V27"/></svg></div><div><h3>Cinturão de segurança com dispositivo de união</h3><h4>Finalidade</h4><p>Proteger contra quedas em trabalho em altura, como parte de um sistema.</p><details><summary>Ver detalhes</summary><h4>Onde se aplica</h4><p>Atividades em altura previstas na análise de risco (ver NR-35).</p><h4>Limitações</h4><p>Sozinho não protege: depende de ancoragem adequada, componentes compatíveis e espaço livre para a queda.</p><h4>Cuidados</h4><p>Inspecione antes de cada uso, retire de uso após queda ou dano e use somente com capacitação.</p><h4>Certificado de Aprovação (CA)</h4><p>Como EPI, precisa indicar o CA. Consulte o número e confira se a proteção aprovada corresponde ao risco.</p></details></div></article>
+<div class="aviso"><strong>Sobre o CA:</strong> a validade do CA se refere à comercialização do EPI. A validade do equipamento e as condições de armazenamento são informadas pelo fabricante (NR-6, item 6.9).<br><a href="http://caepi.mte.gov.br/internet/ConsultaCAInternet.aspx" target="_blank" rel="noopener">Consultar um CA no sistema oficial</a></div>
+</section>
+<section id="epc" hidden>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ff7a00" stroke-width="7" d="M8 30h84M8 56h84"/><path d="M14 24v62M50 24v62M86 24v62M6 86h88"/></svg></div><div><h3>Guarda-corpo</h3><h4>Explicação e finalidade</h4><p>Barreira instalada em bordas e aberturas para impedir quedas.</p><h4>Exemplos de utilização</h4><p>Andaimes, plataformas, lajes, mezaninos e passarelas.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M50 12l40 72H10z"/><path stroke="#07090f" stroke-width="7" d="M50 38v22M50 72v1"/></svg></div><div><h3>Sinalização de segurança</h3><h4>Explicação e finalidade</h4><p>Informar e advertir sobre riscos, proibições e rotas. Não elimina o perigo (ver NR-26).</p><h4>Exemplos de utilização</h4><p>Piso molhado, saídas de emergência, áreas restritas e identificação de produtos.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="62" rx="6"/><circle cx="50" cy="51" r="16" fill="#ff7a00"/><path stroke="#aab2c0" stroke-width="2" d="M26 20v62M40 20v62M60 20v62M74 20v62M12 36h76M12 66h76"/></svg></div><div><h3>Proteção de máquinas</h3><h4>Explicação e finalidade</h4><p>Impedir o acesso a partes perigosas e conter projeções (ver NR-12).</p><h4>Exemplos de utilização</h4><p>Proteções fixas ou móveis com intertravamento em correias, engrenagens e zonas de corte.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="38" width="80" height="26" rx="4" fill="#ff7a00"/><path stroke="#07090f" stroke-width="7" d="M28 40L18 62M50 40L40 62M72 40L62 62"/><path d="M24 64v22M76 64v22M16 86h16M68 86h16"/></svg></div><div><h3>Barreiras e isolamento</h3><h4>Explicação e finalidade</h4><p>Separar pessoas de uma área perigosa ou controlar a circulação.</p><h4>Exemplos de utilização</h4><p>Obras em vias, manutenção, separação entre pedestres e veículos.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ff7a00" d="M20 52l18-22h24l18 22z"/><path d="M42 30V10h16v20"/><path stroke="#aab2c0" d="M32 86q-8-10 0-20M50 86q-8-10 0-20M68 86q-8-10 0-20"/></svg></div><div><h3>Ventilação e exaustão</h3><h4>Explicação e finalidade</h4><p>Remover ou diluir contaminantes do ar. A exaustão local capta perto da fonte.</p><h4>Exemplos de utilização</h4><p>Solda, pintura, manipulação de químicos e processos com poeira. Exige projeto e manutenção.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="32" width="32" height="58" rx="12" fill="#ff7a00"/><path d="M50 32V20M38 16h26M50 22q-26 0-24 30"/></svg></div><div><h3>Extintor de incêndio</h3><h4>Explicação e finalidade</h4><p>Combater princípios de incêndio. O agente precisa ser compatível com a classe do fogo.</p><h4>Exemplos de utilização</h4><p>Edificações e locais de trabalho, conforme a legislação de incêndio aplicável.</p></div></article>
+<article class="item"><div class="figura"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90V58M32 90h36"/><path fill="#ff7a00" d="M18 48h64q-8 18-32 18T18 48z"/><path stroke="#aab2c0" d="M34 44q0-18 14-26M66 44q0-18-14-26"/></svg></div><div><h3>Chuveiro e lava-olhos de emergência</h3><h4>Explicação e finalidade</h4><p>Lavar rapidamente olhos e corpo após contato com produtos perigosos.</p><h4>Exemplos de utilização</h4><p>Laboratórios e áreas de manuseio de químicos. Precisa de acesso livre e testes periódicos.</p></div></article>
+</section>
+<footer>Fontes para consulta (revisado em 04/12/2026):
+<ul><li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-06-atualizada-2025-ii.pdf" target="_blank" rel="noopener">NR-6: Equipamento de Proteção Individual (MTE)</a></li>
+<li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i.pdf" target="_blank" rel="noopener">NR-1: Disposições gerais e gerenciamento de riscos (MTE)</a></li></ul>
+<p>Os textos são explicações didáticas resumidas. Os desenhos são ilustrativos.</p></footer>
+</main>
+<script>
+(function(){
+var aba='epi',busca=document.getElementById('busca'),botoes=document.querySelectorAll('.abas button');
+function limpa(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filtra(){
+  var q=limpa(busca.value.trim()),n=0;
+  document.querySelectorAll('#'+aba+' .item').forEach(function(i){var ok=limpa(i.textContent).indexOf(q)>=0;i.hidden=!ok;if(ok)n++});
+  document.getElementById('vazio').hidden=n>0;
+}
+botoes.forEach(function(b){b.onclick=function(){aba=b.dataset.a;botoes.forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+  document.getElementById('epi').hidden=aba!=='epi';document.getElementById('epc').hidden=aba!=='epc';filtra()}});
+busca.oninput=filtra;
+})();
+</script>
+<script>
+// títulos, avisos e cartões surgem de baixo para cima, um de cada vez
+(function(){
+if(!('IntersectionObserver' in window))return;
+var itens=document.querySelectorAll('main h1,.intro,.aviso,.abas,#busca,.item');
+var fila=[],ocupada=false;
+function proximo(){
+  var el=fila.shift();if(!el){ocupada=false;return}
+  ocupada=true;el.classList.add('entrou');setTimeout(proximo,160);
+}
+var obs=new IntersectionObserver(function(l){
+  l.forEach(function(e){
+    var el=e.target,i=fila.indexOf(el);
+    if(e.isIntersecting){if(i<0&&!el.classList.contains('entrou'))fila.push(el)}
+    else{if(i>=0)fila.splice(i,1);
+      if(e.boundingClientRect.top>innerHeight*.6)el.classList.remove('entrou')}
+  });
+  if(!ocupada)proximo();
+});
+itens.forEach(function(i){i.classList.add('sobe')});
+document.documentElement.classList.add('anima');
+itens.forEach(function(i){obs.observe(i)});
+})();
+</script>
+</body>
+</html>
