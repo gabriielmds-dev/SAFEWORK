@@ -54,6 +54,32 @@ footer a{color:var(--laranja)}
 .vitrine{height:min(60vh,460px);border:1px solid #202b4a;border-radius:16px;background:radial-gradient(circle at 78% 30%,rgba(255,122,0,.18),transparent 55%),radial-gradient(circle at 45% 45%,#1b2850,var(--preto) 78%)}
 .vitrine canvas{pointer-events:auto;touch-action:pan-y}
 #ficha{color:var(--cinza);margin-top:6px}
+header{background:#07090f}
+/* degrade que nasce no preto, cresce e volta ao preto */
+#recursos{background:
+ radial-gradient(ellipse 85% 22% at 82% 34%,rgba(255,122,0,.17),rgba(255,122,0,0) 100%),
+ radial-gradient(ellipse 90% 24% at 12% 66%,rgba(58,92,176,.26),rgba(58,92,176,0) 100%),
+ linear-gradient(180deg,#07090f 0%,#080b15 6%,#0a1024 14%,#0e1835 28%,#121e41 50%,#0e1835 72%,#0a1024 86%,#080b15 94%,#07090f 100%);
+ padding-bottom:64px}
+.fundo{position:sticky}
+.fundo #particulas{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:1}
+.fundo #fundo{position:relative}
+/* cartões próximos, com entrada animada */
+.conteudo{padding:18px 18px 8vh}
+.passo{margin-bottom:14px}
+.passo .cartao+.cartao{margin-top:14px}
+.anima .passo .cartao{opacity:0;transform:translateX(-46px) scale(.96);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.anima .passo:nth-child(even) .cartao{transform:translateX(46px) scale(.96)}
+.anima .passo .cartao+.cartao{transform:translateX(46px) scale(.96)}
+.anima .passo .cartao.entrou{opacity:1;transform:none}
+.passo .cartao::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff7a00,rgba(255,122,0,0));transform:scaleX(0);transform-origin:left;transition:transform .7s ease .3s}
+.passo .cartao.entrou::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.anima .passo .cartao{opacity:1;transform:none!important;transition:none}}
+/* sem ferramentas no fundo: seção compacta */
+#recursos .fundo{position:absolute;left:0;top:0;right:0;bottom:0;height:auto;margin:0}
+#recursos .conteudo{padding:22px 18px 40px}
+#recursos .passo .cartao .brasa{position:absolute;left:-22px;top:-12px;width:76px;height:calc(100% + 24px);pointer-events:none;margin:0;opacity:1}
+.abrir{display:inline-block;color:#07090f;background:#ff7a00;text-decoration:none;border-radius:30px;padding:9px 18px;font-size:14px}
 </style>
 </head>
 <body>
@@ -78,12 +104,11 @@ footer a{color:var(--laranja)}
 <div class="faixa"></div>
 
 <section id="recursos">
-  <h2 class="titulo">O que vem <b>por aí</b></h2>
-  <div class="fundo" aria-hidden="true"><canvas id="fundo"></canvas></div>
-  <p class="aviso" id="status">Carregando modelos 3D...</p>
+  <h2 class="titulo">Explore o <b>SAFEWORK</b></h2>
+  <div class="fundo" aria-hidden="true"><canvas id="particulas"></canvas></div>
   <div class="conteudo">
-    <div class="passo"><article class="cartao"><h3>EPIs e EPCs</h3><p>Equipamentos, finalidades, limitações e cuidados.</p><small>Em construção</small></article></div>
-    <div class="passo"><article class="cartao"><h3>Normas Regulamentadoras</h3><p>Resumos didáticos com link para a fonte oficial.</p><small>Em construção</small></article></div>
+    <div class="passo"><article class="cartao"><h3>EPIs e EPCs</h3><p>Equipamentos, finalidades, limitações e cuidados.</p><small><a class="abrir" href="epis.html">Abrir biblioteca →</a></small></article></div>
+    <div class="passo"><article class="cartao"><h3>Normas Regulamentadoras</h3><p>Resumos didáticos com link para a fonte oficial.</p><small><a class="abrir" href="nrs.html">Abrir biblioteca →</a></small></article></div>
     <div class="passo"><article class="cartao"><h3>Simulador de riscos</h3><p>Cenários fictícios para treinar a identificação de riscos.</p><small>Em construção</small></article><article class="cartao"><h3>Glossário e estudos</h3><p>Termos técnicos, resumos e perguntas de fixação.</p><small>Em construção</small></article></div>
   </div>
 </section>
@@ -3870,8 +3895,8 @@ THE SOFTWARE.
 <script>
 // Modelos 3D reais (GLB) com three.js
 (function(){
-var status=document.getElementById('status'),carga=document.getElementById('carga');
-if(!window.THREE||!THREE.GLTFLoader){status.textContent=carga.textContent='Não foi possível carregar o 3D. Atualize a página.';return}
+var carga=document.getElementById('carga');
+if(!window.THREE||!THREE.GLTFLoader){carga.textContent='Não foi possível carregar o 3D. Atualize a página.';return}
 var loader=new THREE.GLTFLoader(),guardados={};
 function baixar(nome){
   if(!guardados[nome])guardados[nome]=new Promise(function(ok,erro){var falha=function(e){delete guardados[nome];erro(e)};
@@ -3917,12 +3942,12 @@ function naTela(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<in
 
 // 1) fundo de "O que vem por aí": troca automática conforme a leitura
 var secao=document.getElementById('recursos'),passos=document.querySelectorAll('.passo');
-var fundo=estudio(document.getElementById('fundo'),false),ORDEM=['luvas','mascara','botas'],pecas=[],iniciou=false;
+var fundo=null,ORDEM=['luvas','mascara','botas'],pecas=[],iniciou=false;
 function carregarFundo(){
   iniciou=true;var falhas=0;
   ORDEM.reduce(function(fila,nome,i){return fila.then(function(){return baixar(nome).then(function(m){
-    var copia=m.clone();copia.visible=false;fundo.cena.add(copia);pecas[i]=copia;status.textContent='';
-  }).catch(function(){falhas++;status.textContent='Não foi possível carregar '+nome+'.'})})},Promise.resolve());
+    var copia=m.clone();copia.visible=false;fundo.cena.add(copia);pecas[i]=copia;carga.textContent='';
+  }).catch(function(){falhas++;carga.textContent='Não foi possível carregar '+nome+'.'})})},Promise.resolve());
 }
 function alvo(){var n=0,perto=1e9;for(var i=0;i<passos.length;i++){var r=passos[i].getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-innerHeight*.65);if(d<perto){perto=d;n=i}}return n}
 
@@ -3967,6 +3992,78 @@ function quadro(t){
     if(dedo===null)giro+=dt*.25;if(atual)atual.rotation.y=giro;vit.desenha();
   }
   requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+})();
+</script>
+<script>
+// partículas leves do fundo; somem aos poucos no começo e no fim da seção
+(function(){
+var tela=document.getElementById('particulas'),c=tela.getContext('2d'),secao=document.getElementById('recursos');
+if(!c)return;
+var pontos=[],w=0,h=0,antes=0;
+for(var i=0;i<140;i++)pontos.push({x:Math.random(),y:Math.random(),r:.7+Math.random()*1.9,v:.006+Math.random()*.014,f:Math.random()*6.28,laranja:i%3===0});
+function suave(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+function quadro(t){
+  requestAnimationFrame(quadro);
+  if(t-antes<32)return;
+  var dt=antes?Math.min(t-antes,80)/1000:0;antes=t;
+  var s=secao.getBoundingClientRect();if(s.bottom<0||s.top>innerHeight)return;
+  if(tela.clientWidth!==w||tela.clientHeight!==h){w=tela.clientWidth;h=tela.clientHeight;tela.width=w;tela.height=h}
+  var topo=tela.getBoundingClientRect().top;
+  c.clearRect(0,0,w,h);
+  pontos.forEach(function(p){
+    p.y-=p.v*dt;if(p.y<0)p.y+=1;
+    var x=p.x*w+Math.sin(t*.0004+p.f)*14,y=p.y*h,naPagina=y+topo;
+    var a=suave((naPagina-s.top)/180)*suave((s.bottom-naPagina)/180)*suave(p.y*8)*suave((1-p.y)*8)*(.55+.25*Math.sin(t*.001+p.f));
+    if(a<.01)return;
+    c.fillStyle=p.laranja?'#ff8a1f':'#aab2c0';
+    c.globalAlpha=a*.2;c.beginPath();c.arc(x,y,p.r*3.2,0,6.29);c.fill();
+    c.globalAlpha=a;c.beginPath();c.arc(x,y,p.r,0,6.29);c.fill();
+  });
+}
+requestAnimationFrame(quadro);
+})();
+</script>
+<script>
+// cartões surgem ao entrar na tela (e repetem quando você volta)
+(function(){
+if(!('IntersectionObserver' in window))return;
+var cartoes=document.querySelectorAll('.passo .cartao');
+var obs=new IntersectionObserver(function(lista){lista.forEach(function(e){
+  if(e.isIntersecting)e.target.classList.add('entrou');
+  else if(e.boundingClientRect.top>0)e.target.classList.remove('entrou');
+})},{rootMargin:'0px 0px -8% 0px'});
+document.documentElement.classList.add('anima');
+cartoes.forEach(function(c){obs.observe(c)});
+})();
+</script>
+<script>
+// partículas laranja só na borda esquerda de cada cartão
+(function(){
+var lista=[].map.call(document.querySelectorAll('.passo .cartao'),function(cartao){
+  var tela=document.createElement('canvas');tela.className='brasa';tela.setAttribute('aria-hidden','true');cartao.appendChild(tela);
+  var pontos=[];for(var i=0;i<34;i++)pontos.push({y:Math.random(),vida:Math.random(),v:.25+Math.random()*.4,dx:(Math.random()-.35)*34,r:.7+Math.random()*1.7});
+  return{tela:tela,c:tela.getContext('2d'),pontos:pontos};
+});
+var antes=0;
+function quadro(t){
+  requestAnimationFrame(quadro);
+  if(t-antes<32)return;
+  var dt=antes?Math.min(t-antes,80)/1000:0;antes=t;
+  lista.forEach(function(o){
+    var r=o.tela.getBoundingClientRect();if(!o.c||r.bottom<0||r.top>innerHeight)return;
+    var w=o.tela.clientWidth,h=o.tela.clientHeight,c=o.c;
+    if(o.tela.width!==w||o.tela.height!==h){o.tela.width=w;o.tela.height=h}
+    c.clearRect(0,0,w,h);
+    o.pontos.forEach(function(p){
+      p.vida+=p.v*dt;if(p.vida>1){p.vida=0;p.y=Math.random()}
+      var x=23+p.dx*p.vida,y=12+p.y*(h-24)-p.vida*14,a=Math.sin(p.vida*Math.PI);
+      c.fillStyle=p.r>1.8?'#ffc27a':'#ff7a00';
+      c.globalAlpha=a*.25;c.beginPath();c.arc(x,y,p.r*2.8,0,6.29);c.fill();
+      c.globalAlpha=a;c.beginPath();c.arc(x,y,p.r,0,6.29);c.fill();
+    });
+  });
 }
 requestAnimationFrame(quadro);
 })();
