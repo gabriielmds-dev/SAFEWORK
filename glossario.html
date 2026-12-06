@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossário · SAFEWORK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07090f linear-gradient(180deg,#07090f 0,#101a3a 40%,#07090f 100%);color:#fff;font-family:system-ui,Arial,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:#07090f;display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+a{color:#ff7a00}header a{text-decoration:none;font-weight:800}.logo{color:#fff;font-size:20px}.logo b,h1 b{color:#ff7a00}
+main{max-width:760px;margin:auto;padding:26px 18px 50px}
+h1{font-size:clamp(34px,10vw,60px);text-transform:uppercase;line-height:1.05}
+.intro,.item p,footer{color:#c3cad8}
+.aviso{border:1px solid #ff7a00;border-radius:12px;padding:14px;margin:18px 0;font-size:15px}
+.abas{display:flex;gap:8px;margin:18px 0 12px}
+button{flex:1;font:700 16px system-ui,Arial;color:#fff;background:#0a1228;border:1px solid #33406a;border-radius:30px;padding:12px}
+button[aria-pressed="true"]{background:#ff7a00;border-color:#ff7a00;color:#07090f}
+input{width:100%;font:16px system-ui,Arial;color:#fff;background:#0a1228;border:1px solid #33406a;border-radius:12px;padding:12px;margin-bottom:16px}
+.item{display:flex;gap:14px;background:#0a1228;border:1px solid #202b4a;border-left:4px solid #ff7a00;border-radius:12px;padding:16px;margin-bottom:12px}
+.item>div:last-child{flex:1;min-width:0}
+.figura{flex:0 0 76px}.figura svg{width:76px;height:76px}
+h3{font-size:19px;line-height:1.25}h4{color:#ff7a00;font-size:13px;text-transform:uppercase;margin-top:10px}
+summary{color:#ff7a00;font-weight:700;padding:10px 0 2px;cursor:pointer}
+footer{font-size:14px;margin-top:26px}footer li{margin:6px 0 0 18px}
+[hidden]{display:none!important}
+@media(max-width:420px){.item{flex-direction:column}}
+/* degradês nas laterais, indo e voltando (ficam atrás do conteúdo) */
+.lado{position:fixed;top:-35vh;height:170vh;width:90px;z-index:0;pointer-events:none;will-change:transform}
+.lado i{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 0,rgba(255,122,0,.85) 22%,rgba(255,122,0,0) 40%,rgba(58,92,176,.95) 62%,rgba(255,122,0,.6) 80%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.lado.esq{left:0;animation:vaivem 7s ease-in-out infinite alternate}
+.lado.dir{right:0;animation:vaivem 7s ease-in-out infinite alternate-reverse}
+.lado.dir i{transform:scaleX(-1)}
+@keyframes vaivem{from{transform:translateY(-16vh)}to{transform:translateY(16vh)}}
+main{position:relative;z-index:1;padding-left:28px;padding-right:28px}
+/* cartões e mensagens sobem de baixo para cima */
+.anima .sobe{opacity:0;transform:translateY(60px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.anima .sobe.entrou{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.lado{animation:none!important}.anima .sobe{opacity:1;transform:none;transition:none}}
+/* degradês nas laterais, indo e voltando */
+.lado{position:fixed;top:-25vh;height:150vh;width:150px;max-width:30vw;pointer-events:none;z-index:0;will-change:transform}
+.lado.esq{left:0;background:radial-gradient(ellipse 100% 42% at 0 50%,rgba(255,122,0,.95),rgba(255,122,0,.35) 45%,rgba(255,122,0,0) 100%);animation:vaivem 6s ease-in-out infinite alternate}
+.lado.dir{right:0;background:radial-gradient(ellipse 100% 42% at 100% 50%,rgba(72,118,235,.95),rgba(72,118,235,.35) 45%,rgba(72,118,235,0) 100%);animation:vaivem 6s ease-in-out infinite alternate-reverse}
+@keyframes vaivem{from{transform:translateY(-22vh);opacity:.6}to{transform:translateY(22vh);opacity:1}}
+main{position:relative;z-index:1;padding-left:28px;padding-right:28px}
+@media(prefers-reduced-motion:reduce){.lado{animation:none}}
+.abas.letras{flex-wrap:wrap;gap:6px}.abas.letras button{flex:0 0 auto;min-width:46px;padding:10px 12px;font-size:15px}
+.letra{color:#ff7a00;font-size:30px;margin:16px 0 8px;border-bottom:2px solid #202b4a}
+.termo{padding:13px 16px}.termo h3{color:#fff}
+/* fundo vivo e parado (sem animações de fundo) */
+.lado{display:none!important;animation:none!important}
+body{background:#0a1536;background-image:radial-gradient(900px 520px at 0% 0%,rgba(255,122,0,.55),transparent 60%),radial-gradient(900px 560px at 100% 18%,rgba(60,110,255,.6),transparent 62%),radial-gradient(800px 520px at 8% 62%,rgba(255,122,0,.32),transparent 60%),radial-gradient(900px 600px at 100% 100%,rgba(60,110,255,.5),transparent 62%),linear-gradient(180deg,#0d1b45 0,#12255c 50%,#0b1740 100%);background-attachment:fixed}
+</style>
+</head>
+<body>
+<div class="lado esq" aria-hidden="true"></div><div class="lado dir" aria-hidden="true"></div>
+<div class="lado esq" aria-hidden="true"><i></i></div><div class="lado dir" aria-hidden="true"><i></i></div>
+<header><a class="logo" href="index.html">SAFE<b>WORK</b></a><a href="index.html#recursos">← Voltar</a></header>
+<main>
+<h1>Glossário <b>técnico</b></h1>
+<p class="intro">67 termos de Segurança e Saúde no Trabalho.</p>
+<div class="aviso">Definições <strong>didáticas e resumidas</strong>. Para provas e trabalhos, confira nas <a href="nrs.html" style="color:#ff7a00">normas</a> e na legislação.</div>
+<input id="busca" type="search" placeholder="Pesquisar termo (ex.: EPI, risco)" aria-label="Pesquisar termo">
+<div class="abas letras"><button type="button" data-f="" aria-pressed="true">Todas</button><button type="button" data-f="A" aria-pressed="false">A</button><button type="button" data-f="B" aria-pressed="false">B</button><button type="button" data-f="C" aria-pressed="false">C</button><button type="button" data-f="D" aria-pressed="false">D</button><button type="button" data-f="E" aria-pressed="false">E</button><button type="button" data-f="F" aria-pressed="false">F</button><button type="button" data-f="G" aria-pressed="false">G</button><button type="button" data-f="H" aria-pressed="false">H</button><button type="button" data-f="I" aria-pressed="false">I</button><button type="button" data-f="L" aria-pressed="false">L</button><button type="button" data-f="M" aria-pressed="false">M</button><button type="button" data-f="N" aria-pressed="false">N</button><button type="button" data-f="P" aria-pressed="false">P</button><button type="button" data-f="R" aria-pressed="false">R</button><button type="button" data-f="S" aria-pressed="false">S</button><button type="button" data-f="T" aria-pressed="false">T</button><button type="button" data-f="V" aria-pressed="false">V</button></div>
+<p id="vazio" hidden>Nenhum termo encontrado.</p>
+<section>
+<h2 class="letra" data-l="A">A</h2>
+<article class="item termo" data-l="A"><div><h3>Acidente de trabalho</h3><p>Ocorre pelo exercício do trabalho a serviço da empresa e provoca lesão ou perturbação que cause morte ou redução da capacidade para trabalhar (Lei 8.213/1991).</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Acidente de trajeto</h3><p>Acidente no percurso entre a casa e o trabalho, ou na volta. A lei previdenciária o equipara ao acidente de trabalho.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>AEP</h3><p>Avaliação Ergonômica Preliminar: primeira análise das situações de trabalho que exigem adaptação ergonômica (NR-17).</p></div></article>
+<article class="item termo" data-l="A"><div><h3>AET</h3><p>Análise Ergonômica do Trabalho: estudo mais aprofundado, feito quando a NR-17 exige.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Agente biológico</h3><p>Microrganismo, parasita ou material de origem biológica capaz de causar doença.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Agente físico</h3><p>Forma de energia a que o trabalhador se expõe, como ruído, vibração, calor, frio e radiação.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Agente químico</h3><p>Substância que pode afetar a saúde, como poeiras, fumos, gases e vapores.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Análise de risco</h3><p>Estudo dos perigos de uma atividade para decidir as medidas de prevenção antes de executá-la.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>APR</h3><p>Análise Preliminar de Risco: registro das etapas de uma tarefa, seus perigos e as medidas de controle.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>ASO</h3><p>Atestado de Saúde Ocupacional: documento que registra se o trabalhador está apto ou inapto para a função.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Aterramento</h3><p>Ligação à terra que ajuda a conduzir correntes de falha com segurança, junto com outras proteções.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Atividade insalubre</h3><p>Expõe o trabalhador a agentes nocivos à saúde nas condições definidas pela NR-15.</p></div></article>
+<article class="item termo" data-l="A"><div><h3>Atividade perigosa</h3><p>Atividade com risco acentuado definida em lei e na NR-16, como certas situações com inflamáveis, explosivos ou eletricidade.</p></div></article>
+<h2 class="letra" data-l="B">B</h2>
+<article class="item termo" data-l="B"><div><h3>Bloqueio e etiquetagem</h3><p>Procedimento que impede a religação de uma energia durante a manutenção e avisa quem bloqueou.</p></div></article>
+<article class="item termo" data-l="B"><div><h3>Brigada de incêndio</h3><p>Grupo treinado para agir em princípios de incêndio, no abandono do local e nos primeiros socorros.</p></div></article>
+<h2 class="letra" data-l="C">C</h2>
+<article class="item termo" data-l="C"><div><h3>CA</h3><p>Certificado de Aprovação: documento exigido para que um equipamento seja vendido e usado como EPI.</p></div></article>
+<article class="item termo" data-l="C"><div><h3>CAT</h3><p>Comunicação de Acidente de Trabalho: registro do acidente ou doença junto à Previdência Social.</p></div></article>
+<article class="item termo" data-l="C"><div><h3>CIPA</h3><p>Comissão Interna de Prevenção de Acidentes e de Assédio, com representantes da empresa e dos empregados (NR-5).</p></div></article>
+<article class="item termo" data-l="C"><div><h3>CLT</h3><p>Consolidação das Leis do Trabalho, principal conjunto de leis trabalhistas do Brasil.</p></div></article>
+<article class="item termo" data-l="C"><div><h3>CNAE</h3><p>Classificação Nacional de Atividades Econômicas. É usada para identificar o grau de risco da empresa.</p></div></article>
+<h2 class="letra" data-l="D">D</h2>
+<article class="item termo" data-l="D"><div><h3>DDS</h3><p>Diálogo Diário de Segurança: conversa curta sobre prevenção antes das atividades.</p></div></article>
+<article class="item termo" data-l="D"><div><h3>Doença do trabalho</h3><p>Adquirida por causa das condições especiais em que o trabalho é feito.</p></div></article>
+<article class="item termo" data-l="D"><div><h3>Doença profissional</h3><p>Produzida pelo exercício típico de determinada profissão.</p></div></article>
+<h2 class="letra" data-l="E">E</h2>
+<article class="item termo" data-l="E"><div><h3>Embargo</h3><p>Paralisação total ou parcial de uma obra por risco grave e iminente (NR-3).</p></div></article>
+<article class="item termo" data-l="E"><div><h3>EPC</h3><p>Equipamento de Proteção Coletiva: protege várias pessoas ao mesmo tempo, como o guarda-corpo.</p></div></article>
+<article class="item termo" data-l="E"><div><h3>EPI</h3><p>Equipamento de Proteção Individual: usado por uma pessoa para se proteger, como o capacete.</p></div></article>
+<article class="item termo" data-l="E"><div><h3>Ergonomia</h3><p>Estudo que busca adaptar o trabalho às características das pessoas.</p></div></article>
+<article class="item termo" data-l="E"><div><h3>eSocial</h3><p>Sistema do governo para envio de informações trabalhistas, inclusive eventos de segurança e saúde.</p></div></article>
+<article class="item termo" data-l="E"><div><h3>Espaço confinado</h3><p>Local não projetado para ocupação humana contínua, com entrada e saída limitadas e possíveis perigos na atmosfera (NR-33).</p></div></article>
+<h2 class="letra" data-l="F">F</h2>
+<article class="item termo" data-l="F"><div><h3>FDS</h3><p>Ficha com Dados de Segurança: informa os riscos de um produto químico e como agir. Antes era chamada de FISPQ.</p></div></article>
+<article class="item termo" data-l="F"><div><h3>Fumos metálicos</h3><p>Partículas muito finas formadas quando o metal aquecido evapora e se condensa, como na solda.</p></div></article>
+<h2 class="letra" data-l="G">G</h2>
+<article class="item termo" data-l="G"><div><h3>GHS</h3><p>Sistema Globalmente Harmonizado de classificação e rotulagem de produtos químicos.</p></div></article>
+<article class="item termo" data-l="G"><div><h3>Grau de risco</h3><p>Número de 1 a 4 ligado à atividade da empresa, usado para dimensionar o SESMT e a CIPA.</p></div></article>
+<article class="item termo" data-l="G"><div><h3>GRO</h3><p>Gerenciamento de Riscos Ocupacionais: processo contínuo de identificar, avaliar e controlar riscos (NR-1).</p></div></article>
+<h2 class="letra" data-l="H">H</h2>
+<article class="item termo" data-l="H"><div><h3>Hierarquia de controle</h3><p>Ordem de prioridade: eliminar o perigo, proteção coletiva, medidas administrativas e, por fim, EPI.</p></div></article>
+<article class="item termo" data-l="H"><div><h3>Higiene ocupacional</h3><p>Área que antecipa, reconhece, avalia e controla agentes que podem causar doenças no trabalho.</p></div></article>
+<h2 class="letra" data-l="I">I</h2>
+<article class="item termo" data-l="I"><div><h3>Incidente</h3><p>Ocorrência que poderia ter causado lesão ou dano. Muitos chamam de quase acidente quando ninguém se machuca.</p></div></article>
+<article class="item termo" data-l="I"><div><h3>Insalubridade</h3><p>Condição que pode prejudicar a saúde. Quando caracterizada, gera adicional previsto em lei.</p></div></article>
+<article class="item termo" data-l="I"><div><h3>Interdição</h3><p>Paralisação de atividade, máquina, setor ou estabelecimento por risco grave e iminente (NR-3).</p></div></article>
+<article class="item termo" data-l="I"><div><h3>Inventário de riscos</h3><p>Parte do PGR que reúne os perigos identificados e a avaliação dos riscos.</p></div></article>
+<h2 class="letra" data-l="L">L</h2>
+<article class="item termo" data-l="L"><div><h3>LER/DORT</h3><p>Lesões por esforços repetitivos e distúrbios osteomusculares relacionados ao trabalho.</p></div></article>
+<article class="item termo" data-l="L"><div><h3>Limite de tolerância</h3><p>Valor de referência de exposição usado pela NR-15. Estar abaixo dele não garante ausência de risco.</p></div></article>
+<article class="item termo" data-l="L"><div><h3>LTCAT</h3><p>Laudo Técnico das Condições Ambientais do Trabalho, usado para fins previdenciários.</p></div></article>
+<h2 class="letra" data-l="M">M</h2>
+<article class="item termo" data-l="M"><div><h3>Mapa de risco</h3><p>Representação visual dos riscos de cada setor, com círculos de cores e tamanhos diferentes.</p></div></article>
+<article class="item termo" data-l="M"><div><h3>Medida administrativa</h3><p>Forma de organizar o trabalho para reduzir a exposição, como rodízio, pausas e procedimentos.</p></div></article>
+<h2 class="letra" data-l="N">N</h2>
+<article class="item termo" data-l="N"><div><h3>NR</h3><p>Norma Regulamentadora: regras de segurança e saúde no trabalho publicadas pelo Ministério do Trabalho e Emprego.</p></div></article>
+<h2 class="letra" data-l="P">P</h2>
+<article class="item termo" data-l="P"><div><h3>PCMSO</h3><p>Programa de Controle Médico de Saúde Ocupacional: acompanha a saúde dos trabalhadores (NR-7).</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Periculosidade</h3><p>Condição de risco acentuado. Quando caracterizada, gera adicional previsto em lei.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Perigo</h3><p>Fonte ou situação com potencial de causar lesão ou doença. Exemplo: um fio desencapado.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Permissão de trabalho</h3><p>Documento que autoriza uma atividade perigosa depois de conferidas as medidas de segurança.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>PGR</h3><p>Programa de Gerenciamento de Riscos: documenta o gerenciamento de riscos, com inventário e plano de ação (NR-1).</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Plano de ação</h3><p>Parte do PGR que define o que será feito, o prazo e o acompanhamento.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>PPP</h3><p>Perfil Profissiográfico Previdenciário: histórico das condições de trabalho do empregado.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Prevenção</h3><p>Agir antes para evitar acidentes e doenças.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Primeiros socorros</h3><p>Atendimento inicial dado até a chegada de ajuda especializada.</p></div></article>
+<article class="item termo" data-l="P"><div><h3>Princípio de incêndio</h3><p>Fogo no começo, que ainda pode ser combatido com extintor por quem foi treinado.</p></div></article>
+<h2 class="letra" data-l="R">R</h2>
+<article class="item termo" data-l="R"><div><h3>Risco</h3><p>Combinação entre a chance de ocorrer um dano e a gravidade dele.</p></div></article>
+<article class="item termo" data-l="R"><div><h3>Risco grave e iminente</h3><p>Situação que pode causar acidente ou doença com lesão grave ao trabalhador (NR-3).</p></div></article>
+<article class="item termo" data-l="R"><div><h3>Rota de fuga</h3><p>Caminho sinalizado e desobstruído para sair em segurança numa emergência.</p></div></article>
+<article class="item termo" data-l="R"><div><h3>Ruído</h3><p>Som que pode incomodar ou prejudicar a audição, conforme intensidade e tempo de exposição.</p></div></article>
+<h2 class="letra" data-l="S">S</h2>
+<article class="item termo" data-l="S"><div><h3>SESMT</h3><p>Serviços Especializados em Segurança e em Medicina do Trabalho (NR-4).</p></div></article>
+<article class="item termo" data-l="S"><div><h3>SIPAT</h3><p>Semana Interna de Prevenção de Acidentes do Trabalho.</p></div></article>
+<article class="item termo" data-l="S"><div><h3>SST</h3><p>Segurança e Saúde no Trabalho.</p></div></article>
+<h2 class="letra" data-l="T">T</h2>
+<article class="item termo" data-l="T"><div><h3>Trabalho a quente</h3><p>Serviço que gera calor, chama ou faíscas, como solda e corte.</p></div></article>
+<article class="item termo" data-l="T"><div><h3>Trabalho em altura</h3><p>Atividade acima de 2 metros do nível inferior com risco de queda (NR-35).</p></div></article>
+<article class="item termo" data-l="T"><div><h3>Treinamento</h3><p>Capacitação para executar a atividade com segurança. Várias NRs definem conteúdo e prazos.</p></div></article>
+<h2 class="letra" data-l="V">V</h2>
+<article class="item termo" data-l="V"><div><h3>Vigia</h3><p>Pessoa que fica do lado de fora do espaço confinado, acompanhando quem entrou e acionando o socorro.</p></div></article>
+</section>
+<footer>Resumos ainda não revisados por professor ou profissional da área. Atualizado em 05/12/2026.</footer>
+</main>
+<script>
+(function(){
+var letra='',busca=document.getElementById('busca'),botoes=document.querySelectorAll('.abas button');
+function limpa(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function filtra(){
+  var q=limpa(busca.value.trim()),vis={},n=0;
+  document.querySelectorAll('.termo').forEach(function(i){
+    var ok=(!letra||i.dataset.l===letra)&&limpa(i.textContent).indexOf(q)>=0;
+    i.hidden=!ok;if(ok){n++;vis[i.dataset.l]=1}});
+  document.querySelectorAll('.letra').forEach(function(h){h.hidden=!vis[h.dataset.l]});
+  document.getElementById('vazio').hidden=n>0;
+}
+botoes.forEach(function(b){b.onclick=function(){letra=b.dataset.f;botoes.forEach(function(o){o.setAttribute('aria-pressed',o===b)});filtra()}});
+busca.oninput=filtra;
+})();
+</script>
+<script>
+// títulos, avisos e cartões surgem de baixo para cima, um de cada vez
+(function(){
+if(!('IntersectionObserver' in window))return;
+var itens=document.querySelectorAll('main h1,.intro,.aviso,.abas,#busca,.letra,.item');
+var fila=[],ocupada=false;
+function proximo(){
+  var el=fila.shift();if(!el){ocupada=false;return}
+  ocupada=true;el.classList.add('entrou');setTimeout(proximo,160);
+}
+var obs=new IntersectionObserver(function(l){
+  l.forEach(function(e){
+    var el=e.target,i=fila.indexOf(el);
+    if(e.isIntersecting){if(i<0&&!el.classList.contains('entrou'))fila.push(el)}
+    else{if(i>=0)fila.splice(i,1);
+      if(e.boundingClientRect.top>innerHeight*.6)el.classList.remove('entrou')}
+  });
+  if(!ocupada)proximo();
+});
+itens.forEach(function(i){i.classList.add('sobe')});
+document.documentElement.classList.add('anima');
+itens.forEach(function(i){obs.observe(i)});
+})();
+</script>
+</body>
+</html>
